@@ -11,6 +11,20 @@ export const metadata: Metadata = {
       "Join us on Monday, 18 January 2027 at Mangli Lake Farm, Nagpur.",
     type: "website",
   },
+  icons: {
+    icon: [
+      {
+        media: "(prefers-color-scheme: dark)",
+        url: "/icon_dark.png",
+        href: "/icon_dark.png",
+      },
+      {
+        media: "(prefers-color-scheme: light)",
+        url: "/icon_light.png",
+        href: "/icon_light.png",
+      },
+    ],
+  },
 };
 
 export const viewport: Viewport = {

@@ -496,6 +496,7 @@ export function EventScene({
         background: `radial-gradient(120% 90% at 30% 12%, ${item.art[1]}, ${item.art[0]} 70%)`,
       }}
     >
+      <img className="event-photo" src={item.image} alt="" />
       <svg viewBox="0 0 220 220" aria-hidden="true" className="event-veil">
         <defs>
           <pattern

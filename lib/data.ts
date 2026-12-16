@@ -14,6 +14,7 @@ export type FunctionItem = {
     | "sangeet"
     | "carnival"
     | "wedding";
+  image: string;
   art: [string, string];
 };
 
@@ -39,9 +40,10 @@ export const functions: FunctionItem[] = [
     day: "Thursday",
     date: "14 January 2027",
     time: "Evening",
-    place: "Home, Junishukrawari",
+    place: "Home, Juni Shukrawari",
     dress: "Traditional",
     scene: "mehendi",
+    image: "/events/mahendi.jpg",
     art: ["#5b3324", "#8f5a38"],
   },
   {
@@ -49,10 +51,11 @@ export const functions: FunctionItem[] = [
     day: "Friday",
     date: "15 January 2027",
     time: "Evening",
-    place: "Home, Junishukrawari",
-    dress: "Wear yellow",
+    place: "Home, Juni Shukrawari",
+    dress: "Yellow Traditionals",
     swatch: "#e6b93f",
     scene: "haldi",
+    image: "/events/haldi.jpg",
     art: ["#b07a1c", "#e2b04a"],
   },
   {
@@ -60,9 +63,10 @@ export const functions: FunctionItem[] = [
     day: "Saturday",
     date: "16 January 2027",
     time: "Afternoon",
-    place: "Home, Junishukrawari",
+    place: "Home, Juni Shukrawari",
     dress: "Casual formal or traditional",
     scene: "mayan",
+    image: "/events/mayan.jpg",
     art: ["#6e1f2f", "#9c4351"],
   },
   {
@@ -70,9 +74,10 @@ export const functions: FunctionItem[] = [
     day: "Saturday",
     date: "16 January 2027",
     time: "Evening",
-    place: "Home, Junishukrawari",
+    place: "Home, Juni Shukrawari",
     dress: "Traditional",
     scene: "sehra",
+    image: "/events/sehraBandhan.jpg",
     art: ["#43101d", "#78293a"],
   },
   {
@@ -83,6 +88,7 @@ export const functions: FunctionItem[] = [
     place: "Mangli Lake Farm",
     dress: "Western",
     scene: "sangeet",
+    image: "/events/sangeet.jpg",
     art: ["#2d2338", "#63405a"],
   },
   {
@@ -93,6 +99,7 @@ export const functions: FunctionItem[] = [
     place: "Mangli Lake Farm",
     dress: "Indo-western",
     scene: "carnival",
+    image: "/events/wedding.jpg",
     art: ["#8d3e50", "#d98a6b"],
   },
   {
@@ -103,6 +110,7 @@ export const functions: FunctionItem[] = [
     place: "Mangli Lake Farm",
     dress: "Traditional or Western",
     scene: "wedding",
+    image: "/events/wedding.jpg",
     art: ["#39101e", "#6e1f2f"],
   },
 ];

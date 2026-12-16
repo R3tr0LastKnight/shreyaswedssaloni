@@ -73,7 +73,7 @@ export default function Hero({
             </span>
             <p className="hero-kicker">Together with their families</p>
             <h1 className="hero-names">
-              <span className="hero-name" aria-label={groom.name}>
+              <span className="hero-name mb-4" aria-label={groom.name}>
                 {letters(groomTyped)}
               </span>
               <span
@@ -88,7 +88,10 @@ export default function Hero({
               >
                 &amp;
               </span>
-              <span className="hero-name hero-bride" aria-label={bride.name}>
+              <span
+                className="hero-name hero-bride mb-4"
+                aria-label={bride.name}
+              >
                 {letters(brideTyped)}
               </span>
               <span

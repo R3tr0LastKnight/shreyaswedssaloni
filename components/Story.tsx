@@ -63,7 +63,7 @@ export default function Story({ photos }: { photos: Photo[] }) {
 
   useEffect(() => {
     if (!photos.length || !autoplay || !isInView || !isVisible) return;
-    const timer = window.setInterval(() => scrollTo(current + 1), 5000);
+    const timer = window.setInterval(() => scrollTo(current + 1), 3000);
     return () => window.clearInterval(timer);
   }, [autoplay, current, isInView, isVisible, photos.length, scrollTo]);
 
