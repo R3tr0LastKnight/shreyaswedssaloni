@@ -99,7 +99,7 @@ export const functions: FunctionItem[] = [
     place: "Mangli Lake Farm",
     dress: "Indo-western",
     scene: "carnival",
-    image: "/events/wedding.jpg",
+    image: "/events/carnival.webp",
     art: ["#8d3e50", "#d98a6b"],
   },
   {

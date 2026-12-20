@@ -27,7 +27,14 @@ export function Ganesh({ className = "" }: { className?: string }) {
         strokeDasharray="1 3.2"
         opacity=".7"
       />
-      <image href="/ganesh-ornament.png" x="0" y="0" width="120" height="120" preserveAspectRatio="none" />
+      <image
+        href="/ganesh-ornament.png"
+        x="0"
+        y="0"
+        width="120"
+        height="120"
+        preserveAspectRatio="none"
+      />
     </svg>
   );
 }
@@ -499,38 +506,15 @@ export function EventScene({
       <img className="event-photo" src={item.image} alt="" />
       <svg viewBox="0 0 220 220" aria-hidden="true" className="event-veil">
         <defs>
-          <pattern
-            id={`jaali-${index}`}
-            width="26"
-            height="26"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(45)"
-          >
-            <path
-              d="M13 0 26 13 13 26 0 13Z"
-              fill="none"
-              stroke="rgba(248,232,199,.13)"
-              strokeWidth=".6"
-            />
-            <circle
-              cx="13"
-              cy="13"
-              r="2"
-              fill="none"
-              stroke="rgba(248,232,199,.1)"
-              strokeWidth=".5"
-            />
-          </pattern>
           <radialGradient id={`glow-${index}`} cx="50%" cy="45%" r="55%">
             <stop offset="0%" stopColor="rgba(248,232,199,.24)" />
             <stop offset="100%" stopColor="rgba(0,0,0,0)" />
           </radialGradient>
         </defs>
-        <rect width="220" height="220" fill={`url(#jaali-${index})`} />
         <rect width="220" height="220" fill={`url(#glow-${index})`} />
-        <g className={`scene-motif scene-${item.scene}`}>
+        {/* <g className={`scene-motif scene-${item.scene}`}>
           <Scene scene={item.scene} />
-        </g>
+        </g> */}
         <path
           d="M0 208c40-10 70-10 110 0s80 10 110 0"
           fill="none"
