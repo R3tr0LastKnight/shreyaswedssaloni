@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import BookIntro from "@/components/BookIntro";
 import Hero from "@/components/Hero";
 import SaveTheDate from "@/components/SaveTheDate";
@@ -10,7 +10,7 @@ import { Closing, Location, Reception } from "@/components/Sections";
 import { Arrow, Garland, Ganesh, PetalRain, Rose } from "@/components/Ornaments";
 import {
   captions,
-  photoName,
+  photoFilenames,
   photoSrc,
 } from "@/lib/data";
 
@@ -23,7 +23,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | undefined>
 export default function Home() {
   const [ready, setReady] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [available, setAvailable] = useState<Set<string>>(new Set());
+  const [photos, setPhotos] = useState<{ src: string }[]>([]);
   const [musicOn, setMusicOn] = useState(false);
   const [audioBroken, setAudioBroken] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -31,43 +31,23 @@ export default function Home() {
   const fadeTimer = useRef(0);
   const heroReady = useRef(false);
 
-  const heroSrc = available.has(photoName(HERO_FILE)) ? photoSrc(HERO_FILE) : "/story/hero.svg";
+  const heroSrc = photoSrc(HERO_FILE);
 
-  const photos = useMemo(
-    () =>
-      Array.from(available, (filename, index) => ({
-        src: `/story/${encodeURIComponent(filename)}`,
-        caption: captions[index % captions.length],
-      })),
-    [available],
-  );
+  useEffect(() => {
+      const shuffled = [...photoFilenames];
+      for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+      }
+      setPhotos(shuffled.map((filename) => ({ src: photoSrc(filename) })));
+  }, []);
 
   /* preload everything the first screen needs, behind the loader */
   useEffect(() => {
     let alive = true;
     const run = async () => {
-      let manifest: string[] = [];
-      try {
-        const response = await fetch("/story/manifest.json", { cache: "no-store" });
-        if (response.ok) {
-          const data = (await response.json()) as unknown;
-          if (Array.isArray(data)) manifest = data.filter((item): item is string => typeof item === "string");
-        }
-      } catch {
-        manifest = [];
-      }
-      if (!alive) return;
-      const shuffled = [...new Set(manifest)];
-      for (let index = shuffled.length - 1; index > 0; index -= 1) {
-        const swapIndex = Math.floor(Math.random() * (index + 1));
-        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-      }
-      const set = new Set(shuffled);
-      setAvailable(set);
-
-      const hero = manifest.includes(photoName(HERO_FILE)) ? photoSrc(HERO_FILE) : "/story/hero.svg";
       const image = new Image();
-      image.src = hero;
+      image.src = heroSrc;
       await withTimeout(image.decode().catch(() => undefined), 4200);
 
       await withTimeout(document.fonts.ready.then(() => undefined).catch(() => undefined), 2500);
@@ -87,13 +67,6 @@ export default function Home() {
         );
       }
 
-      const firstFrames = manifest.slice(0, 4).map((name) => {
-        const pre = new Image();
-        pre.src = `/story/${encodeURIComponent(name)}`;
-        return pre.decode().catch(() => undefined);
-      });
-      await withTimeout(Promise.all(firstFrames), 2000);
-
       if (!alive) return;
       heroReady.current = true;
       setReady(true);
@@ -104,7 +77,7 @@ export default function Home() {
       alive = false;
       window.clearTimeout(safety);
     };
-  }, []);
+  }, [heroSrc]);
 
   /* lock the page while the book is closed */
   useEffect(() => {

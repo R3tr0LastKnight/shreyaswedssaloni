@@ -4,3 +4,5 @@ next-env.d.ts
 out
 *.tsbuildinfo
 .DS_Store
+
+.env

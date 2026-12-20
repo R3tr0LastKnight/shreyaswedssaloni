@@ -121,7 +121,6 @@ export const photoFilenames = [
   "z (3).jpeg",
   "z (4).jpeg",
   "z (5).jpeg",
-  "z (6).jpeg",
   "z (7).jpeg",
   "z (8).jpeg",
   "z (9).jpeg",
@@ -142,7 +141,6 @@ export const photoFilenames = [
   "DSC02410.JPG",
   "DSC02455.JPG",
   "DSC02460.JPG",
-  "DSC02483 (1).JPG",
   "DSC02483.JPG",
   "DSC02507.JPG",
   "DSC02554.JPG",
@@ -160,18 +158,26 @@ export const photoFilenames = [
   "DSC02771.JPG",
 ];
 
-/** Basename produced by scripts/optimize-photos.mjs, e.g. z-1.webp */
+/**
+ * Converts original filenames into their ImageKit filenames.
+ *
+ * Examples:
+ * z (1).jpeg       -> z-1.webp
+ * DSC02507.JPG     -> DSC02507.webp
+ * DSC02483 (1).JPG -> DSC02483-1.webp
+ */
 export const photoName = (filename: string) =>
   `${filename
     .replace(/\.[^/.]+$/, "")
     .replace(/[()]/g, "")
     .trim()
-    .replace(/\s+/g, "-")
-    .toLowerCase()}.webp`;
+    .replace(/\s+/g, "-")}.webp`;
 
-/** Drop-in path for an optimised story photo, e.g. /story/z-1.webp */
+/**
+ * Returns the ImageKit CDN path for a story photograph.
+ */
 export const photoSrc = (filename: string) =>
-  `/story/${encodeURIComponent(photoName(filename))}`;
+  `wedding-photos/story/${encodeURIComponent(photoName(filename))}`;
 
 export const heroPhoto = photoSrc("z (10).jpeg");
 

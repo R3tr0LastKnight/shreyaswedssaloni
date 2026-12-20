@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Arrow } from "./Ornaments";
 import { captions } from "@/lib/data";
+import Image from "next/image";
+import imageKitLoader from "@/lib/imagekit-loader";
 
 type Photo = { src: string };
 
@@ -149,10 +151,15 @@ export default function Story({ photos }: { photos: Photo[] }) {
                     <span className="corner-tick bl" aria-hidden="true" />
                     <span className="corner-tick br" aria-hidden="true" />
                     <div className="story-image">
-                      <img
-                        className="scale-[90%]"
+                      <Image
+                        loader={imageKitLoader}
                         src={photo.src}
                         alt={`Shreyas and Saloni — moment ${index + 1}`}
+                        width={1200}
+                        height={1800}
+                        sizes="(max-width: 640px) 85vw,(max-width: 1024px) 70vw,600px"
+                        quality={75}
+                        className="scale-[90%]"
                         loading={index < 3 ? "eager" : "lazy"}
                         decoding="async"
                       />
