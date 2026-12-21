@@ -77,7 +77,7 @@ export const functions: FunctionItem[] = [
     place: "Home, Juni Shukrawari",
     dress: "Traditional",
     scene: "sehra",
-    image: "/events/sehraBandhan.jpg",
+    image: "/events/sehraBandhan.webp",
     art: ["#43101d", "#78293a"],
   },
   {
